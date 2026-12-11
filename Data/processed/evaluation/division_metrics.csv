@@ -1,0 +1,11 @@
+actual_total,predicted_total,seasonal_wape,weekly_wape,mape,mae,rmse,bias,validation_weeks,coverage,store_id,division_id
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST01,DV01
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST01,DV02
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST02,DV01
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST02,DV02
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST03,DV01
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST03,DV02
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST04,DV01
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST04,DV02
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST05,DV01
+0.0,0.0,,,,,,,0,PARTIAL_SEASON,ST05,DV02
