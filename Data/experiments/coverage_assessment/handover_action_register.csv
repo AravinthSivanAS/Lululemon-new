@@ -1,0 +1,14 @@
+issue_id,hierarchy_level,affected_series_count,root_cause,business_impact,recommended_action,dependency,priority,status
+HA-01,all,0,Technical failures with no explaining rule,None found,None required - 0 technical defects found; keep check in handover tests,none,P1_TECHNICAL_DEFECT,CLOSED_NO_DEFECT_FOUND
+HA-02,class,15,Gap-style partial totals leave <52 distinct training targets or <13 valid obs in classes (complete-only policy),Class anchors missing at backtest origin,Client decision on gap-week treatment (not implemented here),Client decision HA-06,P2_MISSING_COVERAGE,OPEN
+HA-03,subclass,18,Same cause at subclass level,No subclass forecast; child styles cannot be allocated,Same client decision; no fallback built,Client decision HA-06,P2_MISSING_COVERAGE,OPEN
+HA-04,master_style,54,Styles whose parent subclass has no forecast (allocation needs a parent),No style forecast,Resolve HA-03; share allocation unchanged,HA-03,P2_MISSING_COVERAGE,OPEN
+HA-05,department/division,20,Complete-only roll-up: any missing class leaves department/division unavailable,Roll-ups unavailable (partial totals are not complete),Resolve HA-02,HA-02,P2_MISSING_COVERAGE,OPEN
+HA-06,subclass/class,33,Policy for gap weeks (zero-fill vs complete-only vs impute) is a client decision; none invented,Determines coverage,Obtain client decision on treatment / fallback policy,Client,P3_CLIENT_FALLBACK_DECISION,OPEN
+HA-07,subclass,2,"Subclass selection for direct master-style modelling is provisional (SC01, SC11)",Scope of direct style forecasts,Client to approve or replace the selection,Client,P3_CLIENT_FALLBACK_DECISION,OPEN
+HA-08,all,0,YoY-adjusted variant not approved (development evidence only),Experimental variant must not be reported as final,Client/analytics sign-off before use,Client,P3_CLIENT_FALLBACK_DECISION,OPEN
+HA-09,master_style,4,1041 absent/null weekly rows in 4 styles with unexplained cause,Root cause of coverage gaps,Client to explain / restate source rows,Client,P3_CLIENT_FALLBACK_DECISION,OPEN
+HA-10,all,0,Oct-Dec 2025 season has <52 weeks of history before its origin,Cannot demonstrate that season,Provide earlier history (cannot be fabricated),Client data,P4_TWO_SEASON_GAP,OPEN
+HA-11,all,0,"Only the 2026 target year is evaluable; non-overlapping seasons are Apr-Jun, Jul-Sep, Oct-Dec 2026",Same-quarter-two-year replication not demonstrable,Agree with client which two seasons satisfy the SOW,Client,P4_TWO_SEASON_GAP,OPEN
+HA-12,all,0,"Promotions, markdowns, sales plan, product attributes unconfirmed/missing at origin",Production feature set not final,Confirm availability 52 weeks ahead,Client data,P5_PRODUCTION_DATA,OPEN
+HA-13,subclass,12,Forecast subclasses lacking a class anchor (NO_PARENT_ANCHOR rows) at backtest origin,Not reconciled to a class total,Resolved by HA-02,HA-02,P2_MISSING_COVERAGE,OPEN

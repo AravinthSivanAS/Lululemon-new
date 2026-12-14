@@ -1,0 +1,13 @@
+check,item,status,observed
+P1,panel selection deterministic (re-run identical),PASS,26
+P1b,selection unchanged when data after the selection origin is rewritten,PASS,
+P2,post-origin rewrite leaves M0/M1/M2 predictions unchanged (sampled series-origins),PASS,6 series-origins
+P3,identical target weeks across methods,PASS,
+P4,horizons exactly 53-65 (13 rows per method),PASS,
+P5,complete validation targets (no missing actuals),PASS,
+P6,panel seasonal WAPE = sum|seasonal error| / sum actual (independent recompute),PASS,
+P7,no negative or missing predictions,PASS,
+P8,"no duplicate (level, series, origin, method[, horizon]) keys",PASS,
+P9,coverage denominators: 13 weeks x successful series-origins; successful + skipped = attempted,PASS,182+0=182
+P11,reused run_series reproduces the single-series results exactly,PASS,
+P10,"V3 models, Data/processed, Data/prepared, features, single-series outputs, source Excel unchanged",PASS,233

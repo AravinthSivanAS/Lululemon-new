@@ -1,0 +1,15 @@
+check,item,status,observed
+Y1,"original M2 predictions, models and all earlier experiment outputs unchanged (hash)",PASS,249
+Y2,baseline rows equal the original M2 predictions exactly,PASS,
+Y3,"post-origin data rewritten: YoY inputs, growth and factors unchanged (all origins x series)",PASS,182 checks
+Y4,"YoY windows (26 recent weeks vs the same weeks 52 weeks earlier, paired) match independent recompute",PASS,mismatches=0/40
+Y5,new YoY equals the earlier diagnostic yoy_check where all 26 pairs are valid,PASS,104 keys
+Y6,"horizons 53-65, 13 weeks per key and variant",PASS,
+Y7,identical evaluation keys and target weeks for baseline and adjusted,PASS,104 keys; frozen=104
+Y8,complete 13-week actuals for every evaluated key,PASS,
+Y9,no negative/missing predictions; growth factors > 0 and inside bounds,PASS,
+Y10,"no duplicate (variant, series, origin, horizon) keys",PASS,
+Y11,panel seasonal WAPE equals independent recompute,PASS,
+Y12,baseline metrics reproduce the earlier multi-series M2 results on the same keys,PASS,104 keys
+Y13,deterministic rerun identical,PASS,
+Y14,clipping documented: number of clipped factors,PASS,0 of 104 available

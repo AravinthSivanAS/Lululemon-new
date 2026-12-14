@@ -1,0 +1,19 @@
+check,item,status,observed
+V01,hierarchy mapping: every master-style row's subclass/class/department/division equals the prepared hierarchy; 48-16-8-4-2 structure,PASS,
+V02,13-week horizons 53-65 for every forecast series,PASS,1346 series
+V03,"no leakage: post-origin rewrite leaves direct forecasts unchanged (class, subclass, master style); shares = trailing window ending at the origin (independent recompute)",PASS,3 models refit; share_ok=True
+V04,"direct master styles are registry-ELIGIBLE, training-feasible and inside the selected subclasses only",PASS,60 direct style-origins
+V05,historical shares normalise to 1 within each store x subclass (available shares),PASS,160 groups
+V06,no double counting: each style-week has one forecast; direct and allocated style sets are disjoint,PASS,direct=120 allocated=692
+V07,subclass-to-class reconciliation: reconciled children sum to the parent where reconciliation applied,PASS,1690 groups; 312 groups unresolved/other
+V08,master-style-to-subclass reconciliation: reconciled children sum to the parent where reconciliation applied,PASS,3692 groups; 0 groups unresolved/other
+V09a,class-to-department roll-up equals sum of children where complete,PASS,780 groups
+V09b,department-to-division roll-up equals sum of children where complete,PASS,260 groups
+V10,"zero/missing-child handling: unresolved rows keep raw values (no fabricated scaling); incomplete roll-ups are NaN, never partial sums",PASS,unresolved rows=312; incomplete roll-up rows=520
+V11,"non-negative, finite forecasts (raw and reconciled)",PASS,
+V12,deterministic reruns: reconciliation recomputed identically and sampled direct models refit identically,PASS,
+V13,metric aggregation: panel seasonal WAPE equals independent recompute; before/after use the same series,PASS,class 20.40%
+V14,"V3 baseline, models, prepared/feature data and all earlier experiment outputs unchanged (hash)",PASS,265
+V15,baseline M2 forecasts reproduce earlier panel predictions exactly on overlapping series (baseline preserved separately),PASS,16 overlapping series
+V16,YoY experimental variant: included only with holdout support; factors within bounds; unavailable growth -> baseline used and flagged; baseline untouched,PASS,"variants=['M2_BASELINE', 'M2_YOY_EXPERIMENTAL']"
+V17,matched evaluation populations: same series for every variant and for raw vs reconciled,PASS,263 series

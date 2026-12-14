@@ -1,0 +1,16 @@
+check,item,status,observed
+H1,no development-panel series in the holdout (any origin),PASS,30 series
+H2,"selection frozen: file hash == protocol hash, written before predictions",PASS,5dd3e8cb6173
+H2b,selection sizes (or all remaining eligible) per level,PASS,"{'master_style': 14, 'subclass': 10, 'class': 6}"
+H3a,selection unchanged when post-cutoff data are rewritten,PASS,
+H3b,post-origin rewrite leaves M2 predictions unchanged (sampled; also equals feature-file predictions),PASS,6 series-origins
+H3c,post-origin rewrite leaves YoY inputs/factors unchanged (all series x origins),PASS,120 checks
+H4,identical evaluation keys and target weeks for M2 and M2_YOY,PASS,114 keys
+H5,horizons exactly 53-65 (13 weeks per key and variant); complete actuals,PASS,
+H6,"no negative/missing predictions; factors inside [0.5, 2.0]",PASS,clipped=0
+H7,panel seasonal WAPE equals independent recompute,PASS,
+H7b,"growth factor = paired recent_26w_units / prior_year_26w_units, clipped to bounds only",PASS,
+H8,deterministic rerun: M2 refit identical (sample) and adjustment identical,PASS,23 refits
+H9,no duplicate keys,PASS,
+H10,"V3 models, data, features and ALL earlier experiment outputs unchanged (hash)",PASS,256
+H11,exclusions preserved with reasons,PASS,"{'DISTINCT_TRAIN_TARGETS_LT_52': 3, 'NOT_ELIGIBLE_OR_NO_PREDICT_ROWS_AT_ORIGIN': 2, 'INSUFFICIENT_VALID_PAIRS': 1}"

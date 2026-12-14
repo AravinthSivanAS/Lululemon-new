@@ -1,0 +1,17 @@
+check_id,check,result,detail
+V01,candidate grids match hierarchy (10/20/40/80/240) and in-scope = candidates - NYL - OOS,PASS,
+V02,missing counts reconcile (candidates = NYL + OOS + complete + partial + missing; missing = sum of primary reasons),PASS,
+V03,primary reason mutually exclusive and present for every missing/NYL series; one register row per series-origin,PASS,duplicates=0
+V04,register rows equal candidates minus forecasted for every origin/level,PASS,
+V05,no duplicate series-origin-week keys in source forecasts,PASS,duplicates=0
+V06,launch dates respected: no forecasts for styles launching after the origin,PASS,violations=0
+V07,registry OUT_OF_SCOPE equals launch-date-derived not-yet-launched count at the backtest origin,PASS,20
+V08,origin-aware eligibility screens recomputed from features equal the models that were actually trained/skipped,PASS,"['2025-09-29/class:25', '2025-09-29/subclass:62', '2026-12-28/class:40', '2026-12-28/subclass:80']"
+V09,"no future leakage: training targets <= origin, feature cutoff = origin, targets >= origin + 53 weeks",PASS,
+V10,selected seasons non-overlapping (target windows disjoint),PASS,"['Apr 2026-Jun 2026', 'Jul 2026-Sep 2026', 'Oct 2026-Dec 2026']"
+V11,training cutoff equals origin and target start = origin + 53 weeks for every season,PASS,
+V12,independent recompute: season-table eligible counts equal coverage-table forecast counts at the backtest origin,PASS,"{'class': (25, 25), 'subclass': (62, 62), 'master_style': (166, 166)}"
+V13,baseline and experimental variants have identical coverage,PASS,
+V14,"reconciliation preserves missingness: roll-ups with a missing child are empty, never partial totals",PASS,
+V15,no zero-filled or fabricated rows: every forecasted series has exactly 13 weeks,PASS,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+V16,"existing models, data and earlier experiment outputs unchanged (SHA-256 before/after)",PASS,282 files

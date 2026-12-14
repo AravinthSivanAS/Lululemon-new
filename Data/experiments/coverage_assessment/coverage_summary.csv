@@ -1,0 +1,11 @@
+origin,hierarchy_level,candidate_series,not_yet_launched,out_of_sow_scope,in_scope_series,eligible_series,forecasted_series,missing_forecast_series,complete_13_week_series,partial_series,coverage_pct_in_scope,coverage_pct_of_candidates,missing_insufficient_feature_history,missing_insufficient_training_history,missing_not_yet_launched,missing_missing_parent_forecast,missing_missing_allocation_share,missing_incomplete_hierarchy,missing_technical_failure,reconciles
+2025-09-29,division,10,0,0,10,10,0,10,0,0,0.0,0.0,0,0,0,0,0,10,0,True
+2025-09-29,department,20,0,0,20,20,10,10,10,0,50.0,50.0,0,0,0,0,0,10,0,True
+2025-09-29,class,40,0,0,40,25,25,15,25,0,62.5,62.5,5,10,0,0,0,0,0,True
+2025-09-29,subclass,80,0,0,80,62,62,18,62,0,77.5,77.5,5,13,0,0,0,0,0,True
+2025-09-29,master_style,240,20,0,220,166,166,54,166,0,75.45,69.17,0,0,0,54,0,0,0,True
+2026-12-28,division,10,0,0,10,10,10,0,10,0,100.0,100.0,0,0,0,0,0,0,0,True
+2026-12-28,department,20,0,0,20,20,20,0,20,0,100.0,100.0,0,0,0,0,0,0,0,True
+2026-12-28,class,40,0,0,40,40,40,0,40,0,100.0,100.0,0,0,0,0,0,0,0,True
+2026-12-28,subclass,80,0,0,80,80,80,0,80,0,100.0,100.0,0,0,0,0,0,0,0,True
+2026-12-28,master_style,240,0,0,240,240,240,0,240,0,100.0,100.0,0,0,0,0,0,0,0,True

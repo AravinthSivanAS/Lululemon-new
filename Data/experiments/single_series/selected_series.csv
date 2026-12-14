@@ -1,0 +1,2 @@
+series,demand_class,age_category,history_class,clean_history_and_validation,baselines_computable,mean_weekly_units,dist,rationale
+ST04|MS003,smooth,ESTABLISHED,SUFFICIENT_HISTORY,True,True,23.63736263736264,0.0,"111 of 176 complete-validation series pass all filters (smooth, ESTABLISHED, sufficient history, no null/unexplained/stockout weeks through the validation window, baselines computable); chosen as nearest to the median mean-weekly-units (23.6) of the passing set."

@@ -1,0 +1,11 @@
+check,item,status,observed
+V1,identical evaluation weeks across methods,PASS,13 weeks
+V3,prediction horizons exactly 53-65,PASS,
+V3b,target = origin + 7h days,PASS,
+V4,13 complete actuals,PASS,
+V5,no negative or missing predictions,PASS,clipped=0
+V2,post-origin values rewritten -> predictions of M0/M1/M2 unchanged,PASS,max|diff|=0.00e+00
+V2b,feature file == regenerated features (same predictions),PASS,
+V6,seasonal WAPE equals |sum(pred)-sum(actual)|/sum(actual),PASS,
+V7,deterministic re-run,PASS,
+V8,"V3 models, Data/processed, Data/prepared, features, source Excel unchanged",PASS,225

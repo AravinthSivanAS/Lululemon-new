@@ -1,0 +1,11 @@
+check,item,status,observed
+D1,original predictions/actuals/metrics files unchanged (hash),PASS,239
+D2,panel actuals equal prepared valid observations,PASS,mismatches=0
+D3,"post-origin data rewritten (3 origins): growth, level, trend and stockout exposure unchanged",PASS,27 series-origin checks
+D4,13-week seasonal totals correct,PASS,546
+D5,signed bias = (pred-actual)/actual; signed error matches the panel metrics file,PASS,
+D6,no duplicate series-origin(-method) keys,PASS,
+D7,growth values safe: no inf; NaN only with a reason,PASS,"growth_26 missing=0/182, growth_13 missing=0"
+D8,no fabricated corrections: lost-sales only from prepared estimates; corrected weeks <= confirmed weeks,PASS,
+D9,valid-observation counts within window lengths,PASS,
+D10,deterministic (re-run of historical calculations identical),PASS,182

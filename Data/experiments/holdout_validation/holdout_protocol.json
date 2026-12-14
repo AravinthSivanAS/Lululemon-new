@@ -1,0 +1,41 @@
+{
+  "criteria": "C1-C6 exactly as pre-declared in yoy_experiment (WAPE and |bias| down, coverage unchanged, severe over >+25% in <=10% of runs, >=3 of 4 origins improve, >=2 of 3 levels improve and none worsens >1pt)",
+  "development_series_excluded": 26,
+  "development_series_sha256": "cbb43da5ade80c17711b00f0fa9b6d97398cc8c12637040aa6683aad5df9cd0f",
+  "generalization_rule": "GENERALIZED if all of C1-C6 pass; PARTIAL if only C1 and C2 pass; NOT_GENERALIZED otherwise",
+  "m2": {
+    "params": "unchanged V3 LightGBM parameters (models/lightgbm_v3_ST01_MS001.pkl read-only)",
+    "predict_horizons": [
+      53,
+      65
+    ],
+    "train_horizons": [
+      1,
+      65
+    ]
+  },
+  "origins": [
+    "2025-06-30",
+    "2025-07-28",
+    "2025-08-25",
+    "2025-09-29"
+  ],
+  "purpose": "Independent holdout of the YoY growth adjustment; series disjoint from the 26 development-panel series",
+  "selection_cutoff": "2025-06-30",
+  "selection_file_sha256": "5dd3e8cb61737066bd35479ae02ddcf90f06f9c3af72d43ba06198960ca75ae5",
+  "selection_rules": "Candidates: series with PREDICT features at the cutoff and (aggregates) feature_quality OK / (master style) registry-eligible; development series removed; volume tercile = rank of 52-week mean at the cutoff within the remaining pool; round-robin low/medium/high; greedy diversity over demand class, store, parent groups; ties by series key. No actuals, predictions, WAPE or bias are used.",
+  "targets": {
+    "class": 6,
+    "master_style": 14,
+    "subclass": 10
+  },
+  "tuning": "none",
+  "yoy": {
+    "factor": "paired recent_26w_units / prior_year_26w_units",
+    "factor_max": 2.0,
+    "factor_min": 0.5,
+    "min_valid_pairs": 20,
+    "prior_offset_days": 364,
+    "window_weeks": 26
+  }
+}
