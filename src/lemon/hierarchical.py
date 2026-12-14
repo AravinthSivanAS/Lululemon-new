@@ -42,6 +42,7 @@ class ForecastManifest:
     reconciliation: str = "class_anchored_proportional"
     partial_children_policy: str = "skip"                   # 'skip': never scale when an expected child forecast is missing
     include_yoy_experimental: bool = True                   # honoured only if the holdout verdict is GENERALIZED
+    param_overrides: tuple = ()                             # ((name, value), ...) applied on top of the V3 parameters; () = V3 unchanged
 
 
 # ------------------------------------------------------------------ pure reconciliation logic (unit-tested)
@@ -202,6 +203,8 @@ def run(m: ForecastManifest | None = None) -> dict:
     guard = [ROOT / "Data" / "processed", ROOT / "models", ROOT / "Data" / "prepared", ROOT / "Data" / "features_experimental",
              *[ROOT / "Data" / "experiments" / d for d in ("single_series", "multi_series", "growth_diagnostics", "yoy_adjustment", "holdout_validation")],
              ROOT / "Data" / "weekly_sales_forecasting.xlsx"]
+    if out.name != "hierarchical_forecasting":
+        guard.append(ROOT / "Data" / "experiments" / "hierarchical_forecasting")      # a tuned/alternative run must not touch the original run
     pre = fe.sha_tree(guard)
     frames = fe.load_frames(fe.FeatureConfig())
     feats = ms.load_features(scfg)
@@ -224,7 +227,7 @@ def run(m: ForecastManifest | None = None) -> dict:
                   eligibility_thresholds={k: (list(v) if isinstance(v, tuple) else v) for k, v in prep.__dict__.items() if k in (
                       "min_valid_history_weeks", "max_missing_pct", "max_genuine_zero_share", "allowed_demand_classes", "min_weeks_for_demand_class",
                       "new_age_weeks", "established_age_weeks")} | dict(status="PROVISIONAL_DEFAULTS_NOT_CLIENT_APPROVED"),
-                  model=dict(algorithm="LightGBM (existing V3 parameters, new instance per series)", params=ms.v3_params(scfg.v3_model), features=ms.X_COLS,
+                  model=dict(algorithm="LightGBM (existing V3 parameters, new instance per series)", params={**ms.v3_params(scfg.v3_model), **dict(m.param_overrides)}, features=ms.X_COLS,
                              min_train_target_weeks=scfg.min_train_target_weeks, prediction_floor=0.0),
                   allocation=dict(method="historical share", window_weeks=m.share_window_weeks, short_history_weeks=m.share_short_history_weeks, equal_share_fallback=False),
                   reconciliation=dict(method=m.reconciliation, partial_children_policy=m.partial_children_policy),
@@ -234,7 +237,7 @@ def run(m: ForecastManifest | None = None) -> dict:
     (out / "forecasting_configuration.json").write_text(json.dumps(config, indent=2, default=str), encoding="utf-8")
 
     # ---------- direct models (one fit per series-origin; the YoY variant only rescales the prediction)
-    params = ms.v3_params(scfg.v3_model)
+    params = {**ms.v3_params(scfg.v3_model), **dict(m.param_overrides)}
     stores = sorted(frames["class"].store_id.unique())
     keys = {"class": [f"{s}|{c}" for s in stores for c in sorted(frames["class"].class_id.unique())],
             "subclass": [f"{s}|{c}" for s in stores for c in sorted(frames["subclass"].subclass_id.unique())]}
@@ -275,7 +278,7 @@ def run(m: ForecastManifest | None = None) -> dict:
     direct["forecasting_method"] = "M2_LIGHTGBM_DIRECT"
     direct["allocation_method"] = ""
     direct["share_quality_flag"] = ""
-    direct["model_version"] = "M2_lightgbm_v3_params"
+    direct["model_version"] = "M2_lightgbm_tuned_params" if m.param_overrides else "M2_lightgbm_v3_params"
 
     # ---------- allocation of non-direct master styles
     alloc_parts, unres_parts = [], []

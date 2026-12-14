@@ -1,0 +1,91 @@
+{
+  "forecast_origins": [
+    "2025-09-29",
+    "2026-12-28"
+  ],
+  "evaluation_origin": "2025-09-29",
+  "target_season": "13 weeks, horizons 53-65 (origin + 7h days)",
+  "prediction_horizons": [
+    53,
+    65
+  ],
+  "training_horizons": [
+    1,
+    65
+  ],
+  "selected_subclasses": [
+    "SC01",
+    "SC11"
+  ],
+  "selected_subclass_status": "PROVISIONAL_POC_NOT_CLIENT_APPROVED",
+  "selected_subclass_rule": "PROVISIONAL (technical demonstration only, not client-approved): subclasses fully registry-eligible in all stores at 2025-09-29, top 2 by 52-week volume known at that origin",
+  "eligibility_thresholds": {
+    "new_age_weeks": 26,
+    "established_age_weeks": 52,
+    "min_valid_history_weeks": 52,
+    "max_missing_pct": 5.0,
+    "max_genuine_zero_share": 0.05,
+    "allowed_demand_classes": [
+      "smooth"
+    ],
+    "min_weeks_for_demand_class": 26,
+    "status": "PROVISIONAL_DEFAULTS_NOT_CLIENT_APPROVED"
+  },
+  "model": {
+    "algorithm": "LightGBM (existing V3 parameters, new instance per series)",
+    "params": {
+      "boosting_type": "gbdt",
+      "class_weight": null,
+      "colsample_bytree": 1.0,
+      "importance_type": "split",
+      "learning_rate": 0.06,
+      "max_depth": 3,
+      "min_child_samples": 20,
+      "min_child_weight": 0.001,
+      "min_split_gain": 0.0,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "num_leaves": 4,
+      "objective": "regression",
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 5.0,
+      "subsample": 1.0,
+      "subsample_for_bin": 200000,
+      "subsample_freq": 0,
+      "verbosity": -1
+    },
+    "features": [
+      "horizon",
+      "rolling_mean_4",
+      "rolling_mean_13",
+      "rolling_mean_52",
+      "rolling_std_13",
+      "target_week_of_year",
+      "target_month",
+      "target_quarter"
+    ],
+    "min_train_target_weeks": 52,
+    "prediction_floor": 0.0
+  },
+  "allocation": {
+    "method": "historical share",
+    "window_weeks": 52,
+    "short_history_weeks": 26,
+    "equal_share_fallback": false
+  },
+  "reconciliation": {
+    "method": "class_anchored_proportional",
+    "partial_children_policy": "skip"
+  },
+  "growth_adjustment": {
+    "status": "EXPERIMENTAL_NOT_APPROVED",
+    "included": true,
+    "holdout_note": "holdout verdict GENERALIZED",
+    "formula": "factor = paired recent 26w / prior-year 26w, bounds [0.5, 2.0]; unavailable -> baseline used and flagged"
+  },
+  "variants": [
+    "M2_BASELINE",
+    "M2_YOY_EXPERIMENTAL"
+  ]
+}

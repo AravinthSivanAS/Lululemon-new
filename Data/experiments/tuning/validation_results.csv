@@ -1,0 +1,9 @@
+check_id,check,result,detail
+T01,V3 baseline config reproduces the earlier development panel (population differs only by direct gate): WAPE within 1.5 pt of 23.6%,PASS,23.59
+T02,V3 baseline reproduces earlier holdout M2 seasonal WAPE (20.7%) within 1.5 pt,PASS,20.65
+T03,dev and holdout series disjoint; holdout scored only for V3 and the selected configuration,PASS,
+T04,identical populations for baseline and tuned scoring (same keys),PASS,dev=182 hold=114
+T05,grid fixed in advance (18 configs) and every config scored on the same dev population,PASS,[182]
+T06,"no future leakage: direct_forecast uses training targets <= origin (existing, unchanged code path)",PASS,
+T07,"V3 model, data, features and earlier outputs unchanged (SHA-256)",PASS,282 files
+T08,no model artefact written (parameters only),PASS,
